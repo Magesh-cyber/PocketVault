@@ -17,6 +17,7 @@ export interface FairPriceGuard {
 
 export interface RwaAssetQuote {
   id: CuratedRwaId;
+  coingeckoRwaId: string;
   name: string;
   ticker: string;
   assetType: AssetType;
@@ -29,6 +30,7 @@ export interface RwaAssetQuote {
   change24hPct: number | null;
   solanaDexPriceUsd: number | null;
   poolLiquidityUsd: number | null;
+  estPriceImpactPct: number | null;
   isLiveSolanaQuote: boolean;
   isFallbackData: boolean;
   guard: FairPriceGuard;
@@ -47,6 +49,7 @@ export interface RwasApiResponse {
 export interface HistoryPoint {
   timestamp: number;
   dateLabel: string;
+  rwaPriceUsd: number;
   rwaValue: number;
   solValue: number;
 }
@@ -77,12 +80,16 @@ export interface WalletTokenItem {
   valueUsd: number;
   h24PriceChangePct: number | null;
   totalReserveInUsd: number | null;
+  liquidityLabel: string;
   filterReason?: string;
 }
+
+export type WalletToken = WalletTokenItem;
 
 export interface WalletScanResponse {
   walletAddress: string;
   isDemoWallet: boolean;
+  totalHoldingsCount: number;
   totalValueUsd: number;
   eligibleTotalUsd: number;
   eligibleTokens: WalletTokenItem[];

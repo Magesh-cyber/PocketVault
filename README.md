@@ -66,24 +66,24 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 All CoinGecko requests are executed server-side in Next.js App Router API routes (`src/lib/coingecko.ts` and `src/app/api/...`) with `{ next: { revalidate: 60 } }` caching and automatic header switching (`x-cg-pro-api-key` for `pro-api.coingecko.com`, `x-cg-demo-api-key` for `api.coingecko.com`):
 
 1. **Curated RWA Storefront & Fair-Price Guard (`GET /api/rwas`)**
-   - Calls `GET /rwas/markets` and `GET /rwas/{id}?tokens=true` for `nvidia`, `gold`, `sp-500`, and `tesla` to retrieve real-world reference prices, 24h changes, `asset_type` (`stock`, `commodity`, `etf`), and Solana token mint addresses.
+   - Calls `GET /rwas/markets` and `GET /rwas/{id}?tokens=true&tokenized_market_data=true` for `nvidia`, `spdr-gold-shares` (Gold `GLDx`), `spdr-s-p-500-etf-trust` (S&P 500 `SPYx`), and `tesla` to retrieve real-world reference prices, 24h changes, `asset_type` (`stock`, `commodity`, `etf`), and dynamically extracted Solana token mint addresses.
    - Calls CoinGecko Onchain `GET /onchain/simple/networks/solana/token_price/{addresses}?include_total_reserve_in_usd=true` to fetch live Solana DEX spot prices and USD pool liquidity reserves.
    - Computes percentage spread vs. real-world reference price and US market hours status to assign `FAIR PRICE`, `WEEKEND MARKUP`, or `THIN LIQUIDITY`.
 
-2. **90-Day Plain-English Comparison (`GET /api/rwas/[id]/history`)**
-   - Calls `GET /rwas/{id}/market_chart?vs_currency=usd&days=90` and `GET /coins/solana/market_chart?vs_currency=usd&days=90`.
-   - Normalizes both series to a `$100` starting investment and returns a plain-English comparison sentence plus sparkline points.
+2. **7D / 30D / 90D Plain-English Comparison (`GET /api/rwas/[id]/history`)**
+   - Calls `GET /rwas/{id}/market_chart?vs_currency=usd&days=90` (reading `tokenized_prices`) and `GET /coins/solana/market_chart?vs_currency=usd&days=90` (reading `prices`).
+   - Normalizes both series to a `$100` starting investment and returns a plain-English comparison sentence plus interactive chart points.
 
 3. **Dust-to-Stocks Wallet Scanner (`GET /api/wallet/[address]`)**
    - Calls CoinGecko Onchain `GET /onchain/wallets/{address}/balances?networks=solana`.
-   - Filters out zero-liquidity spam and sub-`$1.00` dust while surfacing liquid tokens eligible for one-tap conversion.
+   - Filters out zero-liquidity spam and sub-`$1.00` dust while surfacing liquid tokens eligible for one-tap sweeping into RWAs.
 
 ---
 
 ## How Solana is Used
 
 - **Wallet Standard Auto-Discovery (`src/components/WalletContextProvider.tsx`):** Wraps the app in `ConnectionProvider`, `WalletProvider` (`wallets={[]}` for Phantom, Solflare, and Backpack auto-detection), and `WalletModalProvider` configured for Solana Devnet.
-- **Devnet Settlement + SPL Memo (`src/lib/solana.ts` & `src/components/ConverterModal.tsx`):** Builds a `VersionedTransaction` (`@solana/web3.js`) combining a `0.001 SOL` Devnet settlement transfer (`SystemProgram.transfer`) with an SPL Memo instruction (`MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr`) recording `POCKETVAULT|BUY|<SYMBOL>|<USD_AMOUNT>|<GUARD_STATUS>`, then links directly to Solana Explorer.
+- **Devnet Settlement + SPL Memo (`src/lib/solana.ts` & `src/components/OrderTicketPanel.tsx`):** Builds a `VersionedTransaction` (`@solana/web3.js`) combining a `0.001 SOL` Devnet settlement transfer (`SystemProgram.transfer`) with an SPL Memo instruction (`MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr`) recording `POCKETVAULT|BUY|<SYMBOL>|<USD_AMOUNT>|<GUARD_STATUS>`, then links directly to Solana Explorer.
 - **Solana Actions & Blinks (`src/app/actions.json/route.ts` & `src/app/api/actions/rwa/route.ts`):** Implements `@solana/actions` (`ActionGetResponse`, `ActionPostRequest`, `createPostResponse`, and `ACTIONS_CORS_HEADERS`) so every RWA card generates a ready-to-share `https://dial.to/?action=solana-action:...` Blink URL.
 
 ---

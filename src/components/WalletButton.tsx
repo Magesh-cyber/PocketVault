@@ -16,7 +16,7 @@ export function WalletButton() {
     return (
       <div
         aria-hidden="true"
-        className="h-10 w-[160px] rounded-full bg-slate-900/10 animate-pulse"
+        className="h-10 w-[164px] rounded-[4px] bg-white/10 animate-pulse"
       />
     );
   }
