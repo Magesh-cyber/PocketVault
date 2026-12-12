@@ -14,7 +14,7 @@ PocketVault is a consumer-first Solana web application and Solana Blink platform
 - **Plain-English 90-Day Comparison:** Translates historical RWA vs. `SOL` performance into an intuitive *"$100 put into X 90 days ago..."* insight alongside a dual-line sparkline.
 - **Dust-to-Stocks Wallet Scanner:** Scans Solana wallet balances, separates **Eligible to Convert** tokens (`>= $1.00`) from **Illiquid Dust Filtered Out** (zero-liquidity spam airdrops and sub-dollar dust), and supports one-click **Preview with Demo Wallet (`toly.sol`)** (`86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY`).
 - **One-Tap Solana Devnet Settlement + SPL Memo:** Executes a real Solana Devnet transaction combining a `0.001 SOL` settlement transfer and an SPL Memo instruction (`MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr`) recording `POCKETVAULT|BUY|<SYMBOL>|<USD_AMOUNT>|<GUARD_STATUS>`.
-- **Shareable Solana Blinks (`@solana/actions`):** Exposes `/actions.json` and `/api/actions/rwa` so any RWA card can be copied as a `dial.to` Blink URL for one-click buying inside X/social feeds and Blink-compatible wallets.
+- **Shareable Solana Blinks (`@solana/actions`):** Exposes `/actions.json` and `/api/actions/rwa` so any RWA card can be copied as a `solana-action:` URI and inspected via [Builderz Solana Actions Inspector](https://builderz.dev/tools/solana-actions-inspector).
 
 ---
 
@@ -84,7 +84,7 @@ All CoinGecko requests are executed server-side in Next.js App Router API routes
 
 - **Wallet Standard Auto-Discovery (`src/components/WalletContextProvider.tsx`):** Wraps the app in `ConnectionProvider`, `WalletProvider` (`wallets={[]}` for Phantom, Solflare, and Backpack auto-detection), and `WalletModalProvider` configured for Solana Devnet.
 - **Devnet Settlement + SPL Memo (`src/lib/solana.ts` & `src/components/OrderTicketPanel.tsx`):** Builds a `VersionedTransaction` (`@solana/web3.js`) combining a `0.001 SOL` Devnet settlement transfer (`SystemProgram.transfer`) with an SPL Memo instruction (`MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr`) recording `POCKETVAULT|BUY|<SYMBOL>|<USD_AMOUNT>|<GUARD_STATUS>`, then links directly to Solana Explorer.
-- **Solana Actions & Blinks (`src/app/actions.json/route.ts` & `src/app/api/actions/rwa/route.ts`):** Implements `@solana/actions` (`ActionGetResponse`, `ActionPostRequest`, `createPostResponse`, and `ACTIONS_CORS_HEADERS`) so every RWA card generates a ready-to-share `https://dial.to/?action=solana-action:...` Blink URL.
+- **Solana Actions & Blinks (`src/app/actions.json/route.ts` & `src/app/api/actions/rwa/route.ts`):** Implements `@solana/actions` (`ActionGetResponse`, `ActionPostRequest`, `createPostResponse`, and `ACTIONS_CORS_HEADERS`) so every RWA card generates a ready-to-share `solana-action:` URI with dynamic PNG icons (`/api/actions/rwa/icon`).
 
 ---
 
@@ -94,4 +94,4 @@ All CoinGecko requests are executed server-side in Next.js App Router API routes
 - **Screenshots:**
   - _[Add Fair-Price Storefront Screenshot Placeholder]_
   - _[Add Dust-to-Stocks Wallet Scanner & Converter Modal Screenshot Placeholder]_
-  - _[Add Solana Blink Preview (`dial.to`) Screenshot Placeholder]_
+  - _[Add Solana Blink Preview Screenshot Placeholder]_

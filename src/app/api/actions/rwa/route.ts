@@ -21,17 +21,6 @@ function resolveAssetId(raw: string | null): CuratedRwaId {
   return "gold";
 }
 
-function getAbsoluteOrigin(request: Request): string {
-  const url = new URL(request.url);
-  if (url.origin && url.origin !== "null") {
-    return url.origin;
-  }
-  return (
-    process.env.NEXT_PUBLIC_APP_URL?.trim().replace(/\/+$/, "") ||
-    "http://localhost:3000"
-  );
-}
-
 function formatUsd(val: number | null): string {
   if (val === null || !Number.isFinite(val)) return "N/A";
   return `$${val.toLocaleString("en-US", {
@@ -40,11 +29,21 @@ function formatUsd(val: number | null): string {
   })}`;
 }
 
-export async function GET(request: Request) {
+export async function GET(req: Request) {
   try {
-    const url = new URL(request.url);
+    const url = new URL(req.url);
     const assetId = resolveAssetId(url.searchParams.get("asset"));
-    const origin = getAbsoluteOrigin(request);
+    const requestOrigin = url.origin;
+    const envOrigin = process.env.NEXT_PUBLIC_APP_URL?.trim().replace(/\/$/, "");
+    const origin =
+      envOrigin &&
+      !(
+        envOrigin.includes("localhost") &&
+        !requestOrigin.includes("localhost") &&
+        !requestOrigin.includes("127.0.0.1")
+      )
+        ? envOrigin
+        : requestOrigin;
 
     const rwas = await getCuratedRwas();
     const asset =
@@ -52,7 +51,7 @@ export async function GET(request: Request) {
 
     const payload: ActionGetResponse = {
       type: "action",
-      icon: `${origin}/pocketvault-icon.png`,
+      icon: `${origin}/api/actions/rwa/icon?asset=${asset.id}`,
       title: `Buy ${asset.name} (${asset.ticker}) · ${asset.guard.badgeLabel}`,
       description: `${asset.tagline}. Real-world reference: ${formatUsd(asset.referencePriceUsd)} | Solana DEX: ${formatUsd(asset.solanaDexPriceUsd)}. ${asset.guard.explanation} Settles a 0.001 SOL Devnet order + SPL Memo. Data provided by CoinGecko.`,
       label: `Buy ${asset.ticker}`,

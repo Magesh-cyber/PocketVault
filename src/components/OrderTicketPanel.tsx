@@ -200,10 +200,10 @@ export function OrderTicketPanel({
   const estimatedOutput =
     executionPrice > 0 && usdAmount > 0 ? usdAmount / executionPrice : 0;
 
-  const blinkUrl =
+  const actionUri =
     typeof window !== "undefined"
-      ? `https://dial.to/?action=solana-action:${window.location.origin}/api/actions/rwa?asset=${selectedAsset.id}`
-      : `https://dial.to/?action=solana-action:http://localhost:3000/api/actions/rwa?asset=${selectedAsset.id}`;
+      ? `solana-action:${window.location.origin}/api/actions/rwa?asset=${selectedAsset.id}`
+      : `solana-action:http://localhost:3000/api/actions/rwa?asset=${selectedAsset.id}`;
 
   function handleMaxClick() {
     setDemoReceipt(null);
@@ -433,7 +433,10 @@ export function OrderTicketPanel({
                   <div className="flex items-start gap-3">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={blinkMeta?.icon || "/pocketvault-icon.png"}
+                      src={
+                        blinkMeta?.icon ||
+                        `/api/actions/rwa/icon?asset=${selectedAsset.id}`
+                      }
                       alt="PocketVault Blink icon"
                       className="h-11 w-11 rounded-xl border border-white/15 bg-[#050505] object-cover shrink-0"
                     />
@@ -492,6 +495,10 @@ export function OrderTicketPanel({
               )}
             </div>
 
+            <div className="matte-well rounded-lg px-2.5 py-1.5 text-[10px] font-mono text-zinc-300 break-all">
+              {actionUri}
+            </div>
+
             <div className="flex flex-col gap-2">
               <button
                 type="button"
@@ -501,24 +508,24 @@ export function OrderTicketPanel({
                 {isBlinkCopied ? (
                   <>
                     <Check className="h-3.5 w-3.5 text-emerald-600" />
-                    Copied Dial.to Blink URL
+                    Copied Action URI
                   </>
                 ) : (
                   <>
                     <Copy className="h-3.5 w-3.5" />
-                    Copy Dial.to Blink URL
+                    Copy Solana Action URI
                   </>
                 )}
               </button>
 
               <div className="grid grid-cols-2 gap-2">
                 <a
-                  href={blinkUrl}
+                  href="https://builderz.dev/tools/solana-actions-inspector"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="matte-well inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-[11px] font-semibold text-zinc-200 hover:text-white transition"
                 >
-                  Open dial.to
+                  Open Actions Inspector
                   <ExternalLink className="h-3 w-3" />
                 </a>
                 <a
@@ -815,12 +822,12 @@ export function OrderTicketPanel({
                 {isBlinkCopied ? (
                   <>
                     <Check className="h-3 w-3 text-emerald-400" />
-                    Copied Dial.to Blink URL
+                    Copied Solana Action URI
                   </>
                 ) : (
                   <>
                     <Copy className="h-3 w-3" />
-                    Copy Blink URL ({selectedAsset.ticker})
+                    Copy Solana Action URI ({selectedAsset.ticker})
                   </>
                 )}
               </button>

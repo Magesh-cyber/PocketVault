@@ -262,16 +262,16 @@ export function PocketVaultClient() {
       typeof window !== "undefined"
         ? window.location.origin
         : "http://localhost:3000";
-    const blinkUrl = `https://dial.to/?action=solana-action:${origin}/api/actions/rwa?asset=${asset.id}`;
+    const actionUri = `solana-action:${origin}/api/actions/rwa?asset=${asset.id}`;
     try {
-      await navigator.clipboard.writeText(blinkUrl);
+      await navigator.clipboard.writeText(actionUri);
       setCopiedId(asset.id);
-      showToast(`Copied ${asset.ticker} Blink URL`);
+      showToast(`Copied ${asset.ticker} Action URI`);
       setTimeout(() => {
         setCopiedId((curr) => (curr === asset.id ? null : curr));
       }, 2500);
     } catch {
-      showToast(`Blink URL: ${blinkUrl}`);
+      showToast(`Action URI: ${actionUri}`);
     }
   }
 
