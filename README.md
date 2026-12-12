@@ -8,8 +8,7 @@ Built from scratch between December 1–15, 2026 for the **CoinGecko × Supertea
 - **Solana Actions Manifest:** https://pocketvault-five.vercel.app/actions.json
 - **Gold (`GLDx`) Solana Action Endpoint:** https://pocketvault-five.vercel.app/api/actions/rwa?asset=gold
 - **Inspect Live Blink:** https://builderz.dev/tools/solana-actions-inspector
-- **Demo Video (3 Min):** _Uploading shortly_
-
+- **Demo Video (2:50):** https://youtu.be/LOV6djOGDnM
 ---
 
 ## Why PocketVault? (Built for Everyday Crypto Users)
