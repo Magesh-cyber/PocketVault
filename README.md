@@ -12,6 +12,17 @@ Built from scratch between December 1–15, 2026 for the **CoinGecko × Supertea
 
 ---
 
+## Why PocketVault? (Built for Everyday Crypto Users)
+
+Tokenized US stocks and gold trade 24/7 on Solana, but newcomers face two hidden traps: **overpaying during US stock market off-hours** (when on-chain DEX pools drift above real-world prices) and **holding scattered leftover tokens ("dust")** or fake spam airdrops.
+
+PocketVault turns raw CoinGecko market and on-chain liquidity data into clear, plain-language decisions—without complex order books or jargon:
+- **Fair-Price Guard:** Compares live Solana DEX quotes against real-world reference prices and flags `FAIR PRICE`, `WEEKEND MARKUP`, or `THIN LIQUIDITY` before you sign.
+- **Dust-to-Stocks Scanner:** Automatically separates verified liquid tokens (`$1+` value, `$1K+` pool depth) from unswappable spam so you can sweep spare balances into fractional stocks or gold.
+- **Shareable Solana Blinks:** Lets anyone buy or gift tokenized assets directly from a link via Solana Actions.
+
+---
+
 ## Screenshots
 
 | Vault Terminal & Fair-Price Guard | Dust-to-Stocks Wallet Scanner (`toly.sol`) |
@@ -21,6 +32,18 @@ Built from scratch between December 1–15, 2026 for the **CoinGecko × Supertea
 | Zero-Liquidity Spam & Dust Filter | RWA Checkout & Devnet Execution Dock |
 | :---: | :---: |
 | ![Filtered Illiquid Dust](./public/screenshots/dust_spam.png) | ![Checkout and Receipt](./public/screenshots/checkout.png) |
+
+---
+
+## Judge 30-Second Quick-Test Guide
+
+No pre-funded wallet is required to test every feature on `https://pocketvault-five.vercel.app`:
+
+1. **Fair-Price Guard & Spread Gauge:** Click **`1. Compare Fair-Price Guard`** in the top bar to switch between 24/7 Gold (`GLDx` · `FAIR PRICE`) and US equities (`NVDAx` · `WEEKEND MARKUP` during off-hours).
+2. **90-Day `$100` vs. `SOL` Benchmark:** Click **`2. $100 vs SOL (90D)`** to compare 90-day performance of `$100` invested in the selected RWA versus `SOL`.
+3. **Dust-to-Stocks Wallet Scanner:** By default, the scanner loads live Solana balances for **`toly.sol`** (`86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY`), separating convertible assets from `Filtered Illiquid Dust`. Click **`3. Test Dust Sweep`** to pre-fill a conversion.
+4. **Devnet Settlement or Instant Simulation:** Connect Phantom/Solflare on Devnet and click **`Sign with Phantom / Solflare`** to execute a verifiable `0.001 SOL` + SPL Memo receipt (`POCKETVAULT|BUY|...`) on Solana Explorer—or click **`Simulate Receipt (No Wallet Needed)`** for an instant preview.
+5. **Solana Actions / Blink:** Click **`4. Preview Solana Blink`** in the Execution Dock, or paste `https://pocketvault-five.vercel.app/api/actions/rwa?asset=gold` into the [Builderz Solana Actions Inspector](https://builderz.dev/tools/solana-actions-inspector).
 
 ---
 
